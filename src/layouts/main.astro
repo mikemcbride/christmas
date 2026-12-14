@@ -1,8 +1,15 @@
 ---
 const { title } = Astro.props;
+// Self-hosted fonts: Vite bundles the files into /_astro, so there is no
+// render-blocking request to Google Fonts and no extra connections.
+import "@fontsource-variable/vollkorn";
+import "@fontsource/dm-serif-display";
+// URLs of the two files every page uses, for the preload tags below
+import vollkornUrl from "@fontsource-variable/vollkorn/files/vollkorn-latin-wght-normal.woff2?url";
+import dmSerifUrl from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
 import Footer from "../components/Footer.astro";
 import Snow from "../components/Snow.astro";
-const currentYear = 2025;
+const currentYear = 2026;
 ---
 
 <html lang="en">
@@ -20,12 +27,22 @@ const currentYear = 2025;
       content="Merry Christmas and Happy Holidays from the McBrides!"
     />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts: fetched up front so text doesn't reflow when they swap in -->
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:opsz@14..32&family=Vollkorn:ital,wght@0,400..900;1,400..900&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={vollkornUrl}
+      crossorigin
     />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={dmSerifUrl}
+      crossorigin
+    />
+
     <!-- Icons -->
     <!-- https://favicon.io/ -->
     <link

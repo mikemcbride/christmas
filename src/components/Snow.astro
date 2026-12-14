@@ -3,10 +3,14 @@
   const MAX_SNOWFLAKE_SIZE = 4;
   const MAX_SNOWFLAKE_SPEED = 0.1;
   const SNOWFLAKE_COLOR = "rgba(255, 255, 255, 0.2)";
+  // remembers an explicit Pause/Play choice across pages and visits
+  const STORAGE_KEY = "snow";
 
   const snowflakes = [];
 
   const canvas = document.createElement("canvas");
+  // purely decorative
+  canvas.setAttribute("aria-hidden", "true");
   canvas.style.position = "absolute";
   canvas.style.pointerEvents = "none";
   canvas.style.top = "0px";
@@ -41,6 +45,9 @@
     }
   };
 
+  // id of the pending animation frame, or 0 while the snow is stopped
+  let frame = 0;
+
   const animate = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -49,14 +56,68 @@
       drawSnowflake(snowflake);
     });
 
-    requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
+  };
+
+  const start = () => {
+    if (!frame) {
+      frame = requestAnimationFrame(animate);
+    }
+  };
+
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    // clear rather than freeze: stationary flakes just look like specks on the text
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
   };
 
   for (let i = 0; i < NUMBER_OF_SNOWFLAKES; i++) {
     snowflakes.push(createSnowflake());
   }
 
-  animate();
+  // Snow falls unless the visitor's system asks for reduced motion. The toggle
+  // in the footer overrides that either way, and the choice is remembered.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const toggle = document.querySelector("[data-snow-toggle]");
+
+  // "on" or "off" once the visitor has used the toggle, otherwise null
+  let choice = null;
+  try {
+    choice = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // storage can be blocked; the toggle then only lasts for this page view
+  }
+
+  const sync = () => {
+    const snowing =
+      choice === "on" || (choice !== "off" && !reducedMotion.matches);
+    if (snowing) {
+      start();
+    } else {
+      stop();
+    }
+    if (toggle) {
+      toggle.textContent = snowing ? "Pause snow" : "Play snow";
+    }
+  };
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      choice = frame ? "off" : "on";
+      try {
+        localStorage.setItem(STORAGE_KEY, choice);
+      } catch {
+        // see above
+      }
+      sync();
+    });
+    // the button ships hidden so it never appears without this script
+    toggle.hidden = false;
+  }
+
+  reducedMotion.addEventListener("change", sync);
+  sync();
 
   window.addEventListener("resize", () => {
     canvas.width = document.documentElement.offsetWidth;

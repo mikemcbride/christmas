@@ -1,9 +1,27 @@
 ---
-const { src, reverse, classes, imgWidth } = Astro.props;
 import CfImage from "./CfImage.tsx";
+
+interface Props {
+  src: string;
+  alt: string;
+  reverse?: boolean;
+  classes?: string;
+  imgWidth?: number;
+  /** The large lead photo at the top of a page. Replaces `classes`. */
+  hero?: boolean;
+}
+
+const { src, alt, reverse, classes, imgWidth, hero } = Astro.props;
+
+// The hero's box is sized here rather than by the photo. Left to size itself,
+// its grid column takes the photo's natural width, which is zero until the
+// photo has loaded, so the whole top of the page jumps when it arrives.
+const size = hero
+  ? "mx-auto w-full max-w-[430px] md:w-[32vw] md:max-w-[405px]"
+  : classes;
 ---
 
-<div class={`relative flex-none ${classes}`}>
+<div class={`relative flex-none ${size}`}>
   <div
     class={`z-0 absolute aspect-[4/5] w-full rounded-2xl bg-red-400 shadow-inner shadow-red-800 transform ${reverse ? "rotate-3" : "-rotate-3"}`}
   >
@@ -11,6 +29,8 @@ import CfImage from "./CfImage.tsx";
   <CfImage
     classes={`z-10 relative aspect-[4/5] w-full flex-none rounded-2xl object-cover self-start ring-1 ring-emerald-50 ring-opacity-30 transform ${reverse ? "-rotate-3" : "rotate-3"}`}
     image={src}
+    alt={alt}
+    priority={hero}
     is_bw={false}
     width={imgWidth || 400}
   />

@@ -4,7 +4,6 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: [
-          "Inter",
           "system-ui",
           "BlinkMacSystemFont",
           "-apple-system",
@@ -19,7 +18,7 @@ module.exports = {
           "sans-serif",
         ],
         serif: [
-          "Vollkorn",
+          "Vollkorn Variable",
           "ui-serif",
           "Georgia",
           "serif"

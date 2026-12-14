@@ -1,0 +1,101 @@
+---
+import Layout from "../../layouts/main.astro";
+import photos from "../../data/2026.json";
+import Collage from "../../components/Collage.tsx";
+import PopoutImage from "../../components/PopoutImage.astro";
+---
+
+<Layout title="Merry Christmas 2026 from the McBrides">
+  <div class="grid grid-flow-row md:grid-flow-col gap-4 md:gap-10">
+    <div>
+      <h1>Merry Christmas!</h1>
+      <section class="flex-1">
+        <p class="max-w-4xl !mt-0">TODO: opening message for 2026.</p>
+        <p>Love,<br />The McBrides</p>
+        <p class="!mt-0 font-display text-emerald-300 text-3xl">TODO: verse</p>
+      </section>
+    </div>
+    <PopoutImage
+      hero
+      src="2026/family.jpg"
+      alt="TODO: describe the family photo"
+      imgWidth={430}
+    />
+  </div>
+  <hr />
+  <section class="mb-24">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-20">
+      <div class="space-y-12 divide-y divide-emerald-900">
+        <div class="pt-12 flex flex-col gap-10 sm:flex-row">
+          <PopoutImage
+            classes="w-52"
+            src="2026/mike-becky.jpg"
+            alt="Mike and Becky"
+            imgWidth={220}
+          />
+          <div class="flex-auto">
+            <h2 class="!mt-0">Mike &amp; Becky</h2>
+            <p>TODO: Mike's update.</p>
+            <p>TODO: Becky's update.</p>
+          </div>
+        </div>
+
+        <div class="pt-12 flex flex-col gap-10 sm:flex-row">
+          <PopoutImage
+            classes="w-52"
+            reverse
+            src="2026/rose.jpg"
+            alt="Rose"
+            imgWidth={220}
+          />
+          <div class="flex-auto">
+            <h2 class="!mt-0">Rose</h2>
+            <p>TODO: Rose's update.</p>
+          </div>
+        </div>
+
+        <div class="pt-12 flex flex-col gap-10 sm:flex-row">
+          <PopoutImage
+            classes="w-52"
+            src="2026/kolbe.jpg"
+            alt="Kolbe"
+            imgWidth={220}
+          />
+          <div class="flex-auto">
+            <h2 class="!mt-0">Kolbe</h2>
+            <p>TODO: Kolbe's update.</p>
+          </div>
+        </div>
+
+        <div class="pt-12 flex flex-col gap-10 sm:flex-row">
+          <PopoutImage
+            classes="w-52"
+            reverse
+            src="2026/leo.jpg"
+            alt="Leo"
+            imgWidth={220}
+          />
+          <div class="flex-auto">
+            <h2 class="!mt-0">Leo</h2>
+            <p>TODO: Leo's update.</p>
+          </div>
+        </div>
+
+        <div class="pt-12 flex flex-col gap-10 sm:flex-row">
+          <PopoutImage
+            classes="w-52"
+            src="2026/chiara.jpg"
+            alt="Chiara"
+            imgWidth={220}
+          />
+          <div class="flex-auto">
+            <h2 class="!mt-0">Chiara</h2>
+            <p>TODO: Chiara's update.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Collage client:visible items={photos} year="2026" />
+</Layout>

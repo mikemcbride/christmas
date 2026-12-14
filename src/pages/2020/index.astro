@@ -5,7 +5,7 @@ import Collage from "../../components/Collage.tsx";
 import CfImage from "../../components/CfImage.tsx";
 ---
 
-<Layout title="Merry Christmas">
+<Layout title="Merry Christmas 2020 from the McBrides">
   <section>
     <h1>Merry Christmas and Happy New Year!</h1>
     <p>
@@ -19,11 +19,15 @@ import CfImage from "../../components/CfImage.tsx";
     class="rounded-lg"
     controls
     width="768"
-    preload="auto"
+    preload="metadata"
     poster="/img/2020/message_placeholder.png"
   >
+    <!--
+      The file is a QuickTime .mov, but it is declared as video/mp4 on
+      purpose: Chrome skips a source declared as video/quicktime.
+    -->
     <source
-      image="https://christmas.r2.mcbrides.us/2020/xmas-messaage.mov"
+      src="https://christmas.r2.mcbrides.us/2020/xmas-messaage.mov"
       type="video/mp4"
     />
     Sorry, your browser doesn't support embedded videos.
@@ -33,12 +37,12 @@ import CfImage from "../../components/CfImage.tsx";
     class="rounded-lg"
     controls
     width="768"
-    preload="auto"
+    preload="metadata"
     poster="/img/2020/kids_placeholder.png"
   >
     <source
-      image="https://christmas.r2.mcbrides.us/2020/kids.mov"
-      type="video/webm"
+      src="https://christmas.r2.mcbrides.us/2020/kids.mov"
+      type="video/mp4"
     />
     Sorry, your browser doesn't support embedded videos.
   </video>
@@ -49,18 +53,21 @@ import CfImage from "../../components/CfImage.tsx";
         <CfImage
           classes="w-full pointer-events-none"
           image="2020/piano.jpg"
+          alt="Mike playing the piano with one of the boys beside him, Becky holding baby Chiara, and two of the kids holding hands"
         />
       </div>
       <div class="sm:flex-1">
         <CfImage
           classes="w-full pointer-events-none"
           image="2020/xmas_jammies.jpg"
+          alt="The four kids in matching Christmas pajamas, sitting together in front of the Christmas tree"
         />
       </div>
       <div class="sm:flex-1">
         <CfImage
           classes="w-full pointer-events-none"
           image="2020/fam_study.jpg"
+          alt="The whole family huddled together at the piano"
         />
       </div>
     </div>
@@ -70,12 +77,14 @@ import CfImage from "../../components/CfImage.tsx";
         <CfImage
           classes="w-full pointer-events-none"
           image="2020/porch_fam.jpg"
+          alt="The whole family standing on the front porch of the new house"
         />
       </div>
       <div class="sm:w-1/3">
         <CfImage
           classes="w-full pointer-events-none"
           image="2020/fall_porch.jpg"
+          alt="The front porch decorated for fall with pumpkins, mums, and a wreath on the door"
         />
       </div>
     </div>
@@ -90,6 +99,7 @@ import CfImage from "../../components/CfImage.tsx";
       <CfImage
         classes="!mt-2 w-full sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
         image="2020/mike.jpg"
+        alt="Mike"
         width={200}
       />
       <p class="!mt-0 flex-1">
@@ -111,6 +121,7 @@ import CfImage from "../../components/CfImage.tsx";
       <CfImage
         classes="!mt-2 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
         image="2020/becky.jpg"
+        alt="Becky"
         width={200}
       />
     </div>
@@ -119,6 +130,7 @@ import CfImage from "../../components/CfImage.tsx";
       <CfImage
         classes="!mt-2 w-full sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
         image="2020/rose.jpg"
+        alt="Rose"
         width={200}
       />
       <p class="!mt-0 flex-1">
@@ -140,6 +152,7 @@ import CfImage from "../../components/CfImage.tsx";
       <CfImage
         classes="!mt-2 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
         image="2020/kolbe.jpg"
+        alt="Kolbe"
         width={200}
       />
     </div>
@@ -148,6 +161,7 @@ import CfImage from "../../components/CfImage.tsx";
       <CfImage
         classes="!mt-2 w-full sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
         image="2020/leo.jpg"
+        alt="Leo"
         width={200}
       />
       <p class="!mt-0 flex-1">
@@ -170,6 +184,7 @@ import CfImage from "../../components/CfImage.tsx";
       <CfImage
         classes="!mt-2 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
         image="2020/chiara.jpg"
+        alt="Chiara"
         width={200}
       />
     </div>

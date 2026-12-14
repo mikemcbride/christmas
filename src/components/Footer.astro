@@ -9,7 +9,7 @@ for (let i = year; i >= 2020; i--) {
 
 <footer class="py-16 mt-16 border-t border-emerald-900">
   <section class="mx-auto max-w-6xl px-4 lg:px-0">
-    <h2 class="font-bold uppercase tracking-widest text-emerald-700 text-sm">
+    <h2 class="font-bold uppercase tracking-widest text-emerald-500 text-sm">
       Previous years
     </h2>
     <ul class="text-xl mt-4 flex items-start flex-wrap gap-4">
@@ -26,5 +26,14 @@ for (let i = year; i >= 2020; i--) {
         ))
       }
     </ul>
+    <!-- wired up, labelled and un-hidden by the script in Snow.astro -->
+    <button
+      type="button"
+      data-snow-toggle
+      hidden
+      class="mt-8 text-sm font-medium text-emerald-200 opacity-70 hover:opacity-100 underline underline-offset-4"
+    >
+      Pause snow
+    </button>
   </section>
 </footer>
