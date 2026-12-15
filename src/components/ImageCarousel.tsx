@@ -57,7 +57,7 @@ export default function ImageCarousel(props: PropTypes) {
     return (
         <dialog ref={dialogRef}
             aria-label="Photo viewer"
-            className="font-sans fixed inset-0 m-0 h-full w-full max-h-none max-w-none flex-col items-center justify-center bg-emerald-900 bg-opacity-90 p-0 open:flex"
+            className="font-sans fixed inset-0 m-0 h-full w-full max-h-none max-w-none flex-col items-center justify-center bg-emerald-900/90 p-0 open:flex"
             onClose={props.handleClose}
             // a click that lands on the dialog itself is a click on the backdrop
             onClick={(e) => { if (e.target === e.currentTarget) close() }}>
@@ -65,11 +65,11 @@ export default function ImageCarousel(props: PropTypes) {
             <p className="sr-only" aria-live="polite">{props.label}</p>
             <div className="relative flex gap-6 items-center justify-center flex-col px-4">
                 <div className="flex w-full justify-end">
-                    <button type="button" aria-label="Close" className="text-white p-2 bg-emerald-700 bg-opacity-50 rounded-lg opacity-60 hover:opacity-100 focus:outline-none focus:ring focus:ring-emerald-400" onClick={close}>
+                    <button type="button" aria-label="Close" className="text-white p-2 bg-emerald-700/50 rounded-lg opacity-60 hover:opacity-100 focus:outline-hidden focus:ring-3 focus:ring-emerald-400" onClick={close}>
                         <IconClose className="h-8 w-8" />
                     </button>
                 </div>
-                <CfImage classes="pointer-events-none max-w-full ring-4 ring-emerald-200 ring-opacity-60"
+                <CfImage classes="pointer-events-none max-w-full ring-4 ring-emerald-200/60"
                     alt={props.label}
                     is_bw={!props.activeItem.is_bw}
                     height={600}
@@ -77,11 +77,11 @@ export default function ImageCarousel(props: PropTypes) {
                     image={`${props.year}/collage/${props.activeItem.name}`} />
                 <div className="flex items-center justify-between w-full mx-auto">
                     <button type="button" onClick={props.handlePrev}
-                        className="inline-flex items-center gap-2 text-white rounded-lg text-sm px-3 py-2 opacity-80 hover:opacity-100 bg-emerald-700 bg-opacity-50 focus:outline-none focus:ring focus:ring-emerald-400">
+                        className="inline-flex items-center gap-2 text-white rounded-lg text-sm px-3 py-2 opacity-80 hover:opacity-100 bg-emerald-700/50 focus:outline-hidden focus:ring-3 focus:ring-emerald-400">
                         <ArrowIconLeft className="h-6 w-auto" /> Prev
                     </button>
                     <button type="button" onClick={props.handleNext}
-                        className="inline-flex items-center gap-2 text-white rounded-lg text-sm px-3 py-2 opacity-80 hover:opacity-100 bg-emerald-700 bg-opacity-50 focus:outline-none focus:ring focus:ring-emerald-400">
+                        className="inline-flex items-center gap-2 text-white rounded-lg text-sm px-3 py-2 opacity-80 hover:opacity-100 bg-emerald-700/50 focus:outline-hidden focus:ring-3 focus:ring-emerald-400">
                         Next
                         <ArrowIconRight className="h-6 w-auto" />
                     </button>

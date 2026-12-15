@@ -11,7 +11,7 @@ import CfImage from "../../components/CfImage.tsx";
     <div>
       <h1>Merry Christmas!</h1>
       <section class="flex-1">
-        <p class="max-w-4xl !mt-0">
+        <p class="max-w-4xl mt-0!">
           This year we’ve watched more kids’ sports, driven more miles to
           activities, grown more gray hair, and found SO much joy in our family
           and this life we’re building. We are forever grateful to our friends
@@ -22,13 +22,13 @@ import CfImage from "../../components/CfImage.tsx";
         <p class="font-display text-emerald-300 text-3xl">Luke 2:13-14</p>
         <p>Love,<br />The McBrides</p>
         <CfImage
-          classes="!mt-12 w-full aspect-[2456/1740] pointer-events-none invert block lg:hidden"
+          classes="mt-12! w-full aspect-2456/1740 pointer-events-none invert block lg:hidden"
           image="2024/signatures.webp"
           alt="The kids' handwritten signatures: Rose, Kolbe, and Leo, with a big scribble underneath"
           width={400}
         />
         <CfImage
-          classes="!mt-12 w-full aspect-[2456/1740] pointer-events-none invert hidden lg:block"
+          classes="mt-12! w-full aspect-2456/1740 pointer-events-none invert hidden lg:block"
           image="2024/signatures.webp"
           alt="The kids' handwritten signatures: Rose, Kolbe, and Leo, with a big scribble underneath"
           width={768}
@@ -45,7 +45,8 @@ import CfImage from "../../components/CfImage.tsx";
   <hr />
   <section class="mb-24">
     <div class="grid grid-cols-1 gap-x-8 gap-y-20">
-      <div class="space-y-12 divide-y divide-emerald-900">
+      {/* a gap and a divider line above every block except the first */}
+      <div class="*:not-first:mt-12 *:not-first:border-t *:border-emerald-900">
         <div class="pt-12 flex flex-col gap-10 sm:flex-row">
           <PopoutImage
             classes="w-52"
@@ -55,7 +56,7 @@ import CfImage from "../../components/CfImage.tsx";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Mike &amp; Becky</h2>
+            <h2 class="mt-0!">Mike &amp; Becky</h2>
             <p>
               This year we celebrated 11 years of marriage and 16 years
               together, which is crazy since we’re still only 29 years old. We
@@ -130,7 +131,7 @@ import CfImage from "../../components/CfImage.tsx";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Rose</h2>
+            <h2 class="mt-0!">Rose</h2>
             <p>
               Rose is in 4th grade and growing up faster than we would like. She
               joined a robotics team this year and has found a love of coding,
@@ -167,7 +168,7 @@ import CfImage from "../../components/CfImage.tsx";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Kolbe</h2>
+            <h2 class="mt-0!">Kolbe</h2>
             <p>
               Kolbe had a banner year. He finished kindergarten in the spring
               and is a seasoned First Grader now. He loves reading and devours
@@ -201,7 +202,7 @@ import CfImage from "../../components/CfImage.tsx";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Leo</h2>
+            <h2 class="mt-0!">Leo</h2>
             <p>
               Leo is a KINDERGARTNER this year and is loving being a full-time
               Oak Brook Eagle, just like his older siblings. He is a confident
@@ -237,7 +238,7 @@ import CfImage from "../../components/CfImage.tsx";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Chiara</h2>
+            <h2 class="mt-0!">Chiara</h2>
             <p>
               Chiara, still affectionally called Cheech, started 4 half-days of
               preschool this year and absolutely LOVES it. She is especially

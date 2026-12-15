@@ -46,7 +46,7 @@ export default function Collage({ items, year }) {
                     return <button key={idx}
                         type="button"
                         aria-label={photoLabel(idx, 'View photo')}
-                        className="focus:outline-none focus:ring focus:ring-emerald-500 dark:focus:ring-red-500 rounded-lg"
+                        className="focus:outline-hidden focus:ring-3 focus:ring-emerald-500 dark:focus:ring-red-500 rounded-lg"
                         onClick={() => showCarousel(idx)}>
                         {/* alt is empty because the button's label already names the photo;
                             the square box is reserved up front so the grid doesn't grow as photos load */}

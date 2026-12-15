@@ -20,13 +20,13 @@ import CfImage from "../../components/CfImage.tsx";
     </p>
     <p>Love,<br />The McBrides</p>
     <CfImage
-      classes="!mt-12 w-full aspect-[3178/2048] pointer-events-none invert block lg:hidden"
+      classes="mt-12! w-full aspect-3178/2048 pointer-events-none invert block lg:hidden"
       image="2022/signatures.webp"
       alt="The kids' handwritten signatures: Rose, Kolbe, Leo, and Chiara"
       width={400}
     />
     <CfImage
-      classes="!mt-12 w-full aspect-[3178/2048] pointer-events-none invert hidden lg:block"
+      classes="mt-12! w-full aspect-3178/2048 pointer-events-none invert hidden lg:block"
       image="2022/signatures.webp"
       alt="The kids' handwritten signatures: Rose, Kolbe, Leo, and Chiara"
       width={768}
@@ -35,14 +35,19 @@ import CfImage from "../../components/CfImage.tsx";
   <hr />
   <section>
     <h2>Mike</h2>
-    <div class="my-12">
+    {/*
+      max-lg:mt-12! keeps the gap under each heading on smaller screens. The
+      typography styles zero the top margin of whatever follows an h2, and
+      in Tailwind 4 they take precedence over a plain my-12.
+    */}
+    <div class="my-12 max-lg:mt-12!">
       <CfImage
-        classes="float-left !mt-2 !mr-4 !mb-1 w-full sm:w-48 sm:h-48 object-cover pointer-events-none"
+        classes="float-left mt-2! mr-4! mb-1! w-full sm:w-48 sm:h-48 object-cover pointer-events-none"
         image="2022/mike.webp"
         width={800}
         alt="Mike"
       />
-      <p class="!mt-0 flex-1 text-justify">
+      <p class="mt-0! flex-1 text-justify">
         Mike continued working from home this year, and still loves it. After
         11.5 great years at WWT, he started at The New York Times in August. No,
         he didn't become a journalist, and no, he doesn't work on Wordle. It's
@@ -60,14 +65,14 @@ import CfImage from "../../components/CfImage.tsx";
     </div>
 
     <h2>Becky</h2>
-    <div class="my-12">
+    <div class="my-12 max-lg:mt-12!">
       <CfImage
-        classes="float-right !mt-2 !ml-4 !mb-1 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover pointer-events-none"
+        classes="float-right mt-2! ml-4! mb-1! w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover pointer-events-none"
         image="2022/becky.webp"
         width={400}
         alt="Becky"
       />
-      <p class="!mt-0 flex-1 text-justify">
+      <p class="mt-0! flex-1 text-justify">
         Becky finished her certification for Level II of <a
           href="https://www.cgsusa.org"
           target="_blank"
@@ -85,14 +90,14 @@ import CfImage from "../../components/CfImage.tsx";
     </div>
 
     <h2>Rose</h2>
-    <div class="my-12">
+    <div class="my-12 max-lg:mt-12!">
       <CfImage
-        classes="float-left !mt-2 !mr-4 !mb-1 w-full sm:w-48 sm:h-48 object-cover pointer-events-none"
+        classes="float-left mt-2! mr-4! mb-1! w-full sm:w-48 sm:h-48 object-cover pointer-events-none"
         image="2022/rose.jpg"
         width={800}
         alt="Rose"
       />
-      <p class="!mt-0 flex-1 text-justify">
+      <p class="mt-0! flex-1 text-justify">
         Rose is a second grader, is joyfully preparing for her Sacraments, and
         is way smarter than Mike and Becky were at 7.5 years old. She trained to
         be a Humane Society Shelter Buddy this summer and reads to pets waiting
@@ -110,14 +115,14 @@ import CfImage from "../../components/CfImage.tsx";
     </div>
 
     <h2>Kolbe</h2>
-    <div class="my-12">
+    <div class="my-12 max-lg:mt-12!">
       <CfImage
-        classes="float-right !mt-2 !ml-4 !mb-1 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover pointer-events-none"
+        classes="float-right mt-2! ml-4! mb-1! w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover pointer-events-none"
         image="2022/kolbe.jpg"
         width={800}
         alt="Kolbe"
       />
-      <p class="!mt-0 flex-1 text-justify">
+      <p class="mt-0! flex-1 text-justify">
         Kolbe is enjoying his second year of preschool, loves learning, and is
         never done asking questions. He is learning to read, loves writing, and
         mostly loves being around friends and family. He also started piano
@@ -131,14 +136,14 @@ import CfImage from "../../components/CfImage.tsx";
     </div>
 
     <h2>Leo</h2>
-    <div class="my-12">
+    <div class="my-12 max-lg:mt-12!">
       <CfImage
-        classes="float-left !mt-2 !mr-4 !mb-1 w-full sm:w-48 sm:h-48 object-cover pointer-events-none"
+        classes="float-left mt-2! mr-4! mb-1! w-full sm:w-48 sm:h-48 object-cover pointer-events-none"
         image="2022/leo.jpg"
         width={800}
         alt="Leo"
       />
-      <p class="!mt-0 flex-1 text-justify">
+      <p class="mt-0! flex-1 text-justify">
         Leo started preschool this year and gets to be in the same classroom as
         Kolbe three days a week. He is absolutely thriving getting to learn and
         play with friends and can’t wait to go every day next year. Not an hour
@@ -152,14 +157,14 @@ import CfImage from "../../components/CfImage.tsx";
     </div>
 
     <h2>Chiara</h2>
-    <div class="my-12">
+    <div class="my-12 max-lg:mt-12!">
       <CfImage
-        classes="float-right !mt-2 !ml-4 !mb-1 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover pointer-events-none"
+        classes="float-right mt-2! ml-4! mb-1! w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover pointer-events-none"
         image="2022/chiara.jpg"
         width={800}
         alt="Chiara"
       />
-      <p class="!mt-0 flex-1 text-justify">
+      <p class="mt-0! flex-1 text-justify">
         Chiara is the tiniest and mightiest member of the McBride clan. Early
         this year she was cleared by cardiology and she has outgrown nearly all
         of her prematurity complications. She also finished her PT and OT and is

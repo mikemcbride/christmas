@@ -1,17 +1,24 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import preact from "@astrojs/preact";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
   integrations: [mdx(), preact()],
   vite: {
+    plugins: [tailwindcss()],
     build: {
-      // Oldest browsers the production CSS must still work in. Without this,
-      // the CSS minifier assumes the newest browsers and rewrites the
-      // breakpoints as `@media (width >= 768px)`, which Safari before 16.4
-      // ignores, so older iPhones, iPads and Macs lose every sm:/md:/lg: style.
-      cssTarget: ["chrome90", "edge90", "firefox115", "safari14", "ios14"],
+      // Oldest browsers the production CSS is minified for: the versions
+      // Tailwind 4 itself supports. Without this the minifier assumes the
+      // newest browsers and may emit syntax these versions don't understand.
+      cssTarget: [
+        "chrome111",
+        "edge111",
+        "firefox128",
+        "safari16.4",
+        "ios16.4",
+      ],
     },
   },
 });

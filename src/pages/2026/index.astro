@@ -10,9 +10,9 @@ import PopoutImage from "../../components/PopoutImage.astro";
     <div>
       <h1>Merry Christmas!</h1>
       <section class="flex-1">
-        <p class="max-w-4xl !mt-0">TODO: opening message for 2026.</p>
+        <p class="max-w-4xl mt-0!">TODO: opening message for 2026.</p>
         <p>Love,<br />The McBrides</p>
-        <p class="!mt-0 font-display text-emerald-300 text-3xl">TODO: verse</p>
+        <p class="mt-0! font-display text-emerald-300 text-3xl">TODO: verse</p>
       </section>
     </div>
     <PopoutImage
@@ -25,7 +25,8 @@ import PopoutImage from "../../components/PopoutImage.astro";
   <hr />
   <section class="mb-24">
     <div class="grid grid-cols-1 gap-x-8 gap-y-20">
-      <div class="space-y-12 divide-y divide-emerald-900">
+      {/* a gap and a divider line above every block except the first */}
+      <div class="*:not-first:mt-12 *:not-first:border-t *:border-emerald-900">
         <div class="pt-12 flex flex-col gap-10 sm:flex-row">
           <PopoutImage
             classes="w-52"
@@ -34,7 +35,7 @@ import PopoutImage from "../../components/PopoutImage.astro";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Mike &amp; Becky</h2>
+            <h2 class="mt-0!">Mike &amp; Becky</h2>
             <p>TODO: Mike's update.</p>
             <p>TODO: Becky's update.</p>
           </div>
@@ -49,7 +50,7 @@ import PopoutImage from "../../components/PopoutImage.astro";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Rose</h2>
+            <h2 class="mt-0!">Rose</h2>
             <p>TODO: Rose's update.</p>
           </div>
         </div>
@@ -62,7 +63,7 @@ import PopoutImage from "../../components/PopoutImage.astro";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Kolbe</h2>
+            <h2 class="mt-0!">Kolbe</h2>
             <p>TODO: Kolbe's update.</p>
           </div>
         </div>
@@ -76,7 +77,7 @@ import PopoutImage from "../../components/PopoutImage.astro";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Leo</h2>
+            <h2 class="mt-0!">Leo</h2>
             <p>TODO: Leo's update.</p>
           </div>
         </div>
@@ -89,7 +90,7 @@ import PopoutImage from "../../components/PopoutImage.astro";
             imgWidth={220}
           />
           <div class="flex-auto">
-            <h2 class="!mt-0">Chiara</h2>
+            <h2 class="mt-0!">Chiara</h2>
             <p>TODO: Chiara's update.</p>
           </div>
         </div>
