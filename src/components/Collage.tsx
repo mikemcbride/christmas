@@ -4,6 +4,16 @@ import { useState } from 'preact/hooks';
 import CfImage from './CfImage.tsx';
 import ImageCarousel from './ImageCarousel.tsx';
 
+// How wide one thumbnail is displayed, following the grid below inside the
+// page's 1152px column: four across from 1280px, three across down to 640px
+// (16px of side padding, 8px gaps), two across on phones.
+const THUMBNAIL_SIZES = [
+    '(min-width: 1280px) 282px',
+    '(min-width: 1152px) 368px',
+    '(min-width: 640px) calc((100vw - 48px) / 3)',
+    'calc((100vw - 40px) / 2)',
+].join(', ');
+
 export default function Collage({ items, year }) {
     type CarouselItem = {
         name: string
@@ -56,6 +66,8 @@ export default function Collage({ items, year }) {
                             image={`${year}/collage/${item.name}`}
                             width={600}
                             height={600}
+                            widths={[300, 450]}
+                            sizes={THUMBNAIL_SIZES}
                         />
                     </button>
                 })}
