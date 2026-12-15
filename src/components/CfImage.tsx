@@ -35,7 +35,7 @@ export default function CfImage({ image, alt, classes, is_bw, width, height, pri
   return (
     <img
       loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : undefined}
+      fetchpriority={priority ? 'high' : undefined}
       src={imageSrc}
       alt={alt}
       className={`${classes}`} />
