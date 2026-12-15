@@ -22,10 +22,16 @@ import CfImage from "../../components/CfImage.tsx";
     preload="metadata"
     poster="/img/2020/message_placeholder.jpg"
   >
-    <!--
-      The file is a QuickTime .mov, but it is declared as video/mp4 on
-      purpose: Chrome skips a source declared as video/quicktime.
-    -->
+    {/*
+      Browsers use the first source they can load. The .mp4 is an H.264 copy
+      that plays everywhere and is about a third of the size. The original
+      .mov (HEVC) stays as the fallback, declared as video/mp4 on purpose:
+      Chrome skips a source declared as video/quicktime.
+    */}
+    <source
+      src="https://christmas.r2.mcbrides.us/2020/xmas-message.mp4"
+      type="video/mp4"
+    />
     <source
       src="https://christmas.r2.mcbrides.us/2020/xmas-messaage.mov"
       type="video/mp4"
@@ -40,6 +46,10 @@ import CfImage from "../../components/CfImage.tsx";
     preload="metadata"
     poster="/img/2020/kids_placeholder.jpg"
   >
+    <source
+      src="https://christmas.r2.mcbrides.us/2020/kids.mp4"
+      type="video/mp4"
+    />
     <source
       src="https://christmas.r2.mcbrides.us/2020/kids.mov"
       type="video/mp4"
