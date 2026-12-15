@@ -11,9 +11,12 @@
   const canvas = document.createElement("canvas");
   // purely decorative
   canvas.setAttribute("aria-hidden", "true");
-  canvas.style.position = "absolute";
+  // Fixed, so the browser keeps it over the viewport by itself. Moving it
+  // from a scroll listener left it a frame behind the page while scrolling.
+  canvas.style.position = "fixed";
   canvas.style.pointerEvents = "none";
   canvas.style.top = "0px";
+  canvas.style.left = "0px";
   canvas.width = document.documentElement.offsetWidth;
   canvas.height = window.innerHeight;
   document.body.appendChild(canvas);
@@ -122,15 +125,5 @@
   window.addEventListener("resize", () => {
     canvas.width = document.documentElement.offsetWidth;
     canvas.height = window.innerHeight;
-  });
-
-  let prevScrollTop = 0;
-  window.addEventListener("scroll", (e) => {
-    // we only care about scroll event if it's a vertical scroll.
-    let st = window.PageYOffset || document.documentElement.scrollTop;
-    if (st !== prevScrollTop) {
-      prevScrollTop = st;
-      canvas.style.top = `${window.scrollY}px`;
-    }
   });
 </script>
