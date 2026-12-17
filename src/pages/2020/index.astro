@@ -5,7 +5,7 @@ import Collage from "../../components/Collage.tsx";
 import CfImage from "../../components/CfImage.tsx";
 ---
 
-<Layout title="Merry Christmas">
+<Layout title="Merry Christmas 2020 from the McBrides">
   <section>
     <h1>Merry Christmas and Happy New Year!</h1>
     <p>
@@ -16,29 +16,43 @@ import CfImage from "../../components/CfImage.tsx";
   </section>
 
   <video
-    class="rounded-lg"
+    class="rounded-lg aspect-video"
     controls
     width="768"
-    preload="auto"
-    poster="/img/2020/message_placeholder.png"
+    preload="metadata"
+    poster="/img/2020/message_placeholder.jpg"
   >
+    {/*
+      Browsers use the first source they can load. The .mp4 is an H.264 copy
+      that plays everywhere and is about a third of the size. The original
+      .mov (HEVC) stays as the fallback, declared as video/mp4 on purpose:
+      Chrome skips a source declared as video/quicktime.
+    */}
     <source
-      image="https://christmas.r2.mcbrides.us/2020/xmas-messaage.mov"
+      src="https://christmas.r2.mcbrides.us/2020/xmas-message.mp4"
+      type="video/mp4"
+    />
+    <source
+      src="https://christmas.r2.mcbrides.us/2020/xmas-messaage.mov"
       type="video/mp4"
     />
     Sorry, your browser doesn't support embedded videos.
   </video>
 
   <video
-    class="rounded-lg"
+    class="rounded-lg aspect-video"
     controls
     width="768"
-    preload="auto"
-    poster="/img/2020/kids_placeholder.png"
+    preload="metadata"
+    poster="/img/2020/kids_placeholder.jpg"
   >
     <source
-      image="https://christmas.r2.mcbrides.us/2020/kids.mov"
-      type="video/webm"
+      src="https://christmas.r2.mcbrides.us/2020/kids.mp4"
+      type="video/mp4"
+    />
+    <source
+      src="https://christmas.r2.mcbrides.us/2020/kids.mov"
+      type="video/mp4"
     />
     Sorry, your browser doesn't support embedded videos.
   </video>
@@ -47,20 +61,26 @@ import CfImage from "../../components/CfImage.tsx";
     <div class="flex flex-col sm:flex-row gap-2">
       <div class="sm:flex-1">
         <CfImage
-          classes="w-full pointer-events-none"
+          classes="w-full aspect-3/2 pointer-events-none"
+          width={800}
           image="2020/piano.jpg"
+          alt="Mike playing the piano with one of the boys beside him, Becky holding baby Chiara, and two of the kids holding hands"
         />
       </div>
       <div class="sm:flex-1">
         <CfImage
-          classes="w-full pointer-events-none"
+          classes="w-full aspect-3/2 pointer-events-none"
+          width={800}
           image="2020/xmas_jammies.jpg"
+          alt="The four kids in matching Christmas pajamas, sitting together in front of the Christmas tree"
         />
       </div>
       <div class="sm:flex-1">
         <CfImage
-          classes="w-full pointer-events-none"
+          classes="w-full aspect-3/2 pointer-events-none"
+          width={800}
           image="2020/fam_study.jpg"
+          alt="The whole family huddled together at the piano"
         />
       </div>
     </div>
@@ -68,14 +88,18 @@ import CfImage from "../../components/CfImage.tsx";
     <div class="flex flex-col sm:flex-row gap-2 -mb-4">
       <div class="sm:w-2/3">
         <CfImage
-          classes="w-full pointer-events-none"
+          classes="w-full aspect-3/2 pointer-events-none"
+          width={1200}
           image="2020/porch_fam.jpg"
+          alt="The whole family standing on the front porch of the new house"
         />
       </div>
       <div class="sm:w-1/3">
         <CfImage
-          classes="w-full pointer-events-none"
+          classes="w-full aspect-3/4 pointer-events-none"
+          width={800}
           image="2020/fall_porch.jpg"
+          alt="The front porch decorated for fall with pumpkins, mums, and a wreath on the door"
         />
       </div>
     </div>
@@ -88,11 +112,12 @@ import CfImage from "../../components/CfImage.tsx";
   <section>
     <div class="my-12 flex flex-col sm:flex-row gap-6">
       <CfImage
-        classes="!mt-2 w-full sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
+        classes="mt-2! w-full sm:w-48 sm:h-48 object-cover shrink-0 pointer-events-none"
         image="2020/mike.jpg"
+        alt="Mike"
         width={200}
       />
-      <p class="!mt-0 flex-1">
+      <p class="mt-0! flex-1">
         Mike started working from home full-time in March, and the family is
         never letting him go back. He's been able to enjoy three meals a day
         with the kids, and loves all the extra minutes he gets to see of their
@@ -101,7 +126,7 @@ import CfImage from "../../components/CfImage.tsx";
       </p>
     </div>
     <div class="my-12 flex flex-col sm:flex-row gap-6">
-      <p class="!mt-0 flex-1">
+      <p class="mt-0! flex-1">
         Becky didn't find the COVID lockdowns restrictive enough, and spent the
         entirety of her pregnancy on intermittent bedrest, IV fluids, and lots
         of medicine. She survived on bites of food and lots of sno cones, and
@@ -109,19 +134,21 @@ import CfImage from "../../components/CfImage.tsx";
         during any of that).
       </p>
       <CfImage
-        classes="!mt-2 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
+        classes="mt-2! w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover shrink-0 pointer-events-none"
         image="2020/becky.jpg"
+        alt="Becky"
         width={200}
       />
     </div>
 
     <div class="my-12 flex flex-col sm:flex-row gap-6">
       <CfImage
-        classes="!mt-2 w-full sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
+        classes="mt-2! w-full sm:w-48 sm:h-48 object-cover shrink-0 pointer-events-none"
         image="2020/rose.jpg"
+        alt="Rose"
         width={200}
       />
-      <p class="!mt-0 flex-1">
+      <p class="mt-0! flex-1">
         Rose began her kindergarten year (fully homeschooled) and is loving
         reading and social studies. She loves being the oldest, she gets more
         independent (and opinionated) every day, and is absolutely obsessed with
@@ -131,26 +158,28 @@ import CfImage from "../../components/CfImage.tsx";
     </div>
 
     <div class="my-12 flex flex-col sm:flex-row gap-6">
-      <p class="!mt-0 flex-1">
+      <p class="mt-0! flex-1">
         Kolbe turned 3, found some sass, and still has the sweetest smiles after
         the biggest of tantrums. He's loving preschool (also homeschooled),
         loves anything as long as it's the color red, and plans to spend 2021
         learning to ride a bike.
       </p>
       <CfImage
-        classes="!mt-2 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
+        classes="mt-2! w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover shrink-0 pointer-events-none"
         image="2020/kolbe.jpg"
+        alt="Kolbe"
         width={200}
       />
     </div>
 
     <div class="my-12 flex flex-col sm:flex-row gap-6">
       <CfImage
-        classes="!mt-2 w-full sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
+        classes="mt-2! w-full sm:w-48 sm:h-48 object-cover shrink-0 pointer-events-none"
         image="2020/leo.jpg"
+        alt="Leo"
         width={200}
       />
-      <p class="!mt-0 flex-1">
+      <p class="mt-0! flex-1">
         Leo switched from baby to toddler overnight and we're not sure why that
         had to happen. He is the sweetest, happiest kid you'll ever meet and
         gets away with all sorts of trouble because of his cute face. He became
@@ -160,7 +189,7 @@ import CfImage from "../../components/CfImage.tsx";
     </div>
 
     <div class="my-12 flex flex-col sm:flex-row gap-6">
-      <p class="!mt-0 flex-1">
+      <p class="mt-0! flex-1">
         Chiara entered the world in August of this year. She came a full month
         early, and after causing lots of stress while in utero, continued the
         trend after birth. She spent her first 15 days in the NICU and is an
@@ -168,8 +197,9 @@ import CfImage from "../../components/CfImage.tsx";
         she's been worth every worry.
       </p>
       <CfImage
-        classes="!mt-2 w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover flex-shrink-0 pointer-events-none"
+        classes="mt-2! w-full order-first sm:order-last sm:w-48 sm:h-48 object-cover shrink-0 pointer-events-none"
         image="2020/chiara.jpg"
+        alt="Chiara"
         width={200}
       />
     </div>

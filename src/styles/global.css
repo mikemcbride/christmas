@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* The `prose-*` classes on <main> */
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* font-sans: the photo viewer's controls */
+  --font-sans: system-ui, BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  /* font-serif: body text */
+  --font-serif: "Vollkorn Variable", ui-serif, Georgia, serif;
+  /* font-display: headings and the verse */
+  --font-display: "DM Serif Display", system-ui, BlinkMacSystemFont,
+    -apple-system, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans",
+    "Droid Sans", "Helvetica Neue", sans-serif;
+}
+
+/*
+  Tailwind 4 leaves buttons with the default arrow cursor. Keep the pointer
+  the site had with Tailwind 3 (collage thumbnails, carousel controls, the
+  snow toggle).
+*/
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
