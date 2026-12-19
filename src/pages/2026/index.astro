@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/main.astro";
 import photos from "../../data/2026.json";
+import disney from "../../data/2026-disney.json";
 import Collage from "../../components/Collage.tsx";
 import PopoutImage from "../../components/PopoutImage.astro";
 ---
@@ -112,4 +113,7 @@ import PopoutImage from "../../components/PopoutImage.astro";
   </section>
 
   <Collage client:visible items={photos} year="2026" />
+
+  <h2>Disney World</h2>
+  <Collage client:visible items={disney} year="2026" folder="disney" />
 </Layout>

@@ -14,7 +14,9 @@ const THUMBNAIL_SIZES = [
     'calc((100vw - 40px) / 2)',
 ].join(', ');
 
-export default function Collage({ items, year }) {
+// `folder` is the directory under the year that holds the photos, for a page
+// with more than one collage (e.g. "disney" for 2026/disney/).
+export default function Collage({ items, year, folder = 'collage' }) {
     type CarouselItem = {
         name: string
         is_bw: boolean
@@ -63,7 +65,7 @@ export default function Collage({ items, year }) {
                         <CfImage classes="pointer-events-none opacity-80 aspect-square w-full"
                             alt=""
                             is_bw={!item.is_bw}
-                            image={`${year}/collage/${item.name}`}
+                            image={`${year}/${folder}/${item.name}`}
                             width={600}
                             height={600}
                             widths={[300, 450]}
@@ -77,6 +79,7 @@ export default function Collage({ items, year }) {
                     activeItem={activeItem}
                     label={photoLabel(currentIndex, 'Photo')}
                     year={year}
+                    folder={folder}
                     handleClose={() => hideCarousel()}
                     handlePrev={() => loadPrevious()}
                     handleNext={() => loadNext()}

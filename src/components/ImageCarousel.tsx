@@ -14,6 +14,8 @@ type PropTypes = {
     // text alternative for the photo on show, e.g. "Photo 3 of 112"
     label: string
     year: string|number
+    // directory under the year that holds the photos, e.g. "collage"
+    folder: string
     handleClose: () => void
     handlePrev: () => void
     handleNext: () => void
@@ -74,7 +76,7 @@ export default function ImageCarousel(props: PropTypes) {
                     is_bw={!props.activeItem.is_bw}
                     height={600}
                     width={600}
-                    image={`${props.year}/collage/${props.activeItem.name}`} />
+                    image={`${props.year}/${props.folder}/${props.activeItem.name}`} />
                 <div className="flex items-center justify-between w-full mx-auto">
                     <button type="button" onClick={props.handlePrev}
                         className="inline-flex items-center gap-2 text-white rounded-lg text-sm px-3 py-2 opacity-80 hover:opacity-100 bg-emerald-700/50 focus:outline-hidden focus:ring-3 focus:ring-emerald-400">
